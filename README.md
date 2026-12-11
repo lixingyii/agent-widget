@@ -1,10 +1,16 @@
-# Agent 额度小组件
+<p align="center">
+  <img src="Resources/AppIcon.png" width="108" height="108" alt="AgentWidget App Icon" />
+</p>
 
-把 **Claude**、**Gemini（Antigravity）** 和 **ChatGPT（Codex）** 还剩多少额度，做成苹果电量那样的圆环，放在 **Mac / Windows 桌面**和 **iPhone 主屏幕**上。
+<h1 align="center">Agent 额度小组件（AgentWidget）</h1>
 
-iPhone 版的 Claude 和 Codex 也可以**不用电脑，手机自己查**。
+<p align="center">
+  把 <strong>Claude</strong>、<strong>Gemini（Antigravity）</strong> 和 <strong>ChatGPT（Codex）</strong> 的剩余额度，做成苹果电量风格的圆环，放在 <strong>Mac / Windows 桌面</strong>、<strong>Mac 菜单栏</strong>和 <strong>iPhone 主屏幕</strong>上。
+</p>
 
-用 AI 写东西写到一半，突然提示“额度用完了”？装上这个，一眼就能看到每家还剩多少、多久后恢复。
+iPhone 版的 Claude 和 Codex 也支持**不用电脑，手机直连刷新**。
+
+用 AI 写代码写到一半，突然提示“额度用完了”？装上这个，一眼就能看到每家还剩多少、多久后恢复。
 
 **Mac 桌面**
 
@@ -14,12 +20,17 @@ iPhone 版的 Claude 和 Codex 也可以**不用电脑，手机自己查**。
 
 ![Windows 效果图](docs/windows.png)
 
-- 圆环越满，剩得越多；**剩余不到 20% 时圆环变红**
-- 每个圆环下面的小字是**多久后恢复**
-- 在 AI 里正常聊天，圆环会自己更新，不用管它
-- 开机自动启动；按住可以拖到任意位置；右键可以“立即刷新”或“退出”
-- **用哪家就显示哪家**：只用 Claude 就只显示 Claude，三家都用就都显示
-- 免费、开源，**不收集任何数据**，所有东西都在你自己的设备上
+### 核心特性
+
+- **官方品牌矢量图标**：内置 **Claude（放射星芒）**、**Gemini（圆角四角星）**、**ChatGPT / Codex（六瓣花）** 官方矢量图及专属 macOS 2×2 四环 App Icon
+- **Mac 状态栏 + 桌面双模式**：支持「同时显示」「仅状态栏面板」「仅桌面小组件」一键切换，状态栏支持显示实时最低额度百分比与下拉面板
+- **贴合 macOS 原生桌面小组件体验**：
+  - 严格对齐 macOS 原生中等小组件尺寸（`344×164` / 宽版 `524×164`）与 `180×180` 系统网格步进
+  - 拖动时实时显示网格吸附预览框，支持一键**锁定位置**（按住 `⌥ Option` 可临时拖动）与四角快速停靠
+  - 当系统原生小组件被拖放到同一区域时，自动平滑避让到最近空闲网格
+  - 支持 **macOS Liquid Glass 液态玻璃**：未聚焦桌面时自动切换单色液态玻璃质感，并与系统桌面聚焦行为保持一致
+- **直观预警与自动刷新**：圆环越满剩得越多，**剩余不到 20% 时变红**；下方小字显示重置倒计时；正常使用 AI 时自动后台更新
+- **按需显示 & 隐私优先**：有哪家数据就显示哪家；免费开源，**不收集任何数据**，所有查询与配置均在本地完成
 
 ---
 
@@ -28,6 +39,7 @@ iPhone 版的 Claude 和 Codex 也可以**不用电脑，手机自己查**。
 - [圆环是什么意思](#圆环是什么意思)
 - [使用前提（先看这里）](#使用前提先看这里)
 - [安装：Mac](#安装mac)
+- [Mac 版功能与右键菜单](#mac-版功能与右键菜单)
 - [安装：Windows](#安装windows)
 - [iPhone 小组件](#iphone-小组件)
 - [只显示其中几家 / 调整顺序](#只显示其中几家--调整顺序)
@@ -101,7 +113,22 @@ cd ~/Downloads/agent-widget-main && bash install.sh
 
 安装过程中如果弹出“security 想要访问钥匙串中的 Claude Code-credentials”，请点 **始终允许**（原因见「隐私和原理」）。用了 Codex 的话，可能还会弹一次 “Codex Auth”，同样点始终允许。
 
-装好后，桌面右上角会出现小组件。
+装好后，桌面右上角和顶部菜单栏会出现小组件，开机自动启动。
+
+---
+
+## Mac 版功能与右键菜单
+
+右键桌面小组件或右键顶部状态栏图标（也可点击状态栏面板右上角 `···`），可随时调整：
+
+- **显示模式**：`同时显示（状态栏 + 桌面）` / `仅状态栏面板` / `仅桌面小组件`
+- **状态栏样式**：`图标 + 最低额度` / `仅图标`（左键点击可展开额度面板）
+- **锁定位置**：锁定后防止误拖，按住 `⌥ Option` 键仍可临时拖动
+- **原生网格吸附**：对齐 macOS 原生小组件 `180×180` 网格并显示落点预览，同时自动避让被拖过来的系统原生小组件
+- **未聚焦桌面时切换 Liquid Glass**：在支持液态玻璃的 macOS（如 macOS 26/27）上，未聚焦桌面时自动切换为与原生小组件一致的单色液态玻璃外观，聚焦桌面时恢复彩色显示
+- **快速停靠到角落**：一键吸附至屏幕四角
+
+以上偏好会自动合并保存在 `~/.agent-widget/config.json` 中（与 `show` 字段互不覆盖）。
 
 ---
 
@@ -306,12 +333,16 @@ Claude 和 Codex 最多每 2 分钟查一次（太频繁会被限制），Gemini
 
 | 位置 | 内容 |
 | --- | --- |
-| `Sources/main.swift` | Mac 小组件界面 |
+| `Sources/main.swift` | Mac 小组件主程序（SwiftUI + AppKit，含状态栏面板、原生网格吸附、Liquid Glass 与三家官方矢量图标） |
+| `Resources/AppIcon.icns` | Mac 应用多分辨率图标（`AppIcon.png` 为 1024×1024 母版） |
+| `Info.plist` / `build.sh` | Mac 应用元数据与单命令编译打包脚本 |
 | `scripts/fetcher.py` | Mac 查询额度 |
 | `scripts/collector.py` | Mac 状态栏采集（备用数据来源） |
 | `windows/AgentWidget.cs` | Windows 版（界面和查询都在这一个文件里） |
 | `ios/AgentUsage.js` | iPhone 小组件（Scriptable 脚本） |
 
-## 许可
+## 致谢与许可
 
-MIT，随便用，保留署名即可。作者：Kai
+本项目基于 Kai 开源的 [`eros69991-beep/agent-widget`](https://github.com/eros69991-beep/agent-widget) 二次增强（重构了 macOS 桌面小组件拖拽、原生网格吸附、自动避让、状态栏双模式、Liquid Glass 液态玻璃质感、官方矢量图标与 App Icon）。
+
+遵循 MIT 协议，随便用，保留署名即可。原作者：Kai
